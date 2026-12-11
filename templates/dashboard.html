@@ -1,0 +1,120 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | SkillBridge AI{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <p class="eyebrow">YOUR CAREER SPACE</p>
+
+    <h1>Welcome back, {{ name }}!</h1>
+
+    {% if profile and profile.target_role %}
+        <p class="muted">
+            Your career goal is to become a
+            <strong>{{ profile.target_role }}</strong>.
+            Let's work towards it.
+        </p>
+    {% else %}
+        <p class="muted">
+            Your career journey starts here.
+            Complete your profile to personalize your experience.
+        </p>
+    {% endif %}
+</div>
+{% if profile %}
+<div class="dashboard-card mt-4">
+    <p class="eyebrow">YOUR CAREER PROFILE</p>
+
+    <h3>{{ profile.target_role or "Choose your target role" }}</h3>
+
+    <div class="row mt-3">
+        <div class="col-md-6 mb-3">
+            <small class="muted">I am a</small>
+            <h6>{{ profile.user_type or "Not specified" }}</h6>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <small class="muted">Education</small>
+            <h6>{{ profile.education or "Not specified" }}</h6>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <small class="muted">Experience</small>
+            <h6>{{ profile.experience or "Not specified" }}</h6>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <small class="muted">Preferred Domain</small>
+            <h6>{{ profile.preferred_domain or "Not specified" }}</h6>
+        </div>
+    </div>
+
+    <a href="{{ url_for('profile') }}" class="btn btn-olive">
+        Edit My Profile →
+    </a>
+</div>
+{% endif %}
+
+<div class="row g-4 mt-3">
+
+    <div class="col-md-4">
+        <div class="dashboard-card">
+            <div class="card-icon">✦</div>
+            <p>Skill Match Score</p>
+            <h2>--</h2>
+            <span>Analyze your resume to get started</span>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="dashboard-card">
+            <div class="card-icon">◎</div>
+            <p>Skills Identified</p>
+            <h2>0</h2>
+            <span>Your professional skill profile</span>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="dashboard-card">
+            <div class="card-icon">↗</div>
+            <p>Learning Progress</p>
+            <h2>0%</h2>
+            <span>Track your career development</span>
+        </div>
+    </div>
+
+</div>
+
+<div class="row g-4 mt-2">
+
+    <div class="col-lg-8">
+        <div class="dashboard-card large-card">
+            <p class="eyebrow">GET STARTED</p>
+            <h3>Discover your career potential.</h3>
+            <p class="muted">
+                Upload your resume, analyze your skills and discover
+                the skills you need for your dream job.
+            </p>
+            <a href="{{ url_for('analyze') }}" class="btn btn-olive mt-3">
+    Analyze My Skills →
+</a>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="dashboard-card large-card">
+            <p class="eyebrow">YOUR JOURNEY</p>
+            <h4>Career Development</h4>
+            <p class="muted">
+                Your personalized roadmap and learning activities
+                will appear here.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,244 @@
+
+{% extends "base.html" %}
+
+{% block title %}Career Assistant | SkillBridge AI{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <p class="eyebrow">YOUR PERSONAL CAREER GUIDE</p>
+    <h1>Career Assistant.</h1>
+    <p class="muted">
+        Ask anything about careers, skills, learning and professional growth.
+    </p>
+</div>
+
+<div class="dashboard-card mt-4">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+            <p class="eyebrow mb-1">YOUR AI COMPANION</p>
+            <h3 class="mb-1">Let's talk about your career.</h3>
+        </div>
+
+        <form method="POST">
+            <input type="hidden" name="action" value="clear">
+            <button type="submit" class="btn btn-outline-secondary btn-sm">
+                Clear Chat
+            </button>
+        </form>
+    </div>
+
+    <hr>
+
+    <!-- Career Focus -->
+    <form method="POST" class="mb-3">
+
+        <label class="form-label">Career focus (optional)</label>
+
+        <input
+            type="text"
+            name="target_role"
+            class="form-control"
+            list="careerRoles"
+            value="{{ active_role }}"
+            placeholder="Choose a role or leave empty for general questions"
+            autocomplete="off"
+        >
+
+        <datalist id="careerRoles">
+            {% for role in job_roles %}
+            <option value="{{ role.title }}">
+            {% endfor %}
+        </datalist>
+
+        <small class="muted">
+            {% if active_role %}
+                Current focus: {{ active_role }}. Your next questions will use this role.
+            {% else %}
+                No role selected. Ask any general career question.
+            {% endif %}
+        </small>
+
+        <button type="submit" class="btn btn-outline-secondary btn-sm mt-2">
+            Update Career Focus
+        </button>
+
+    </form>
+
+    <!-- General Questions -->
+    <form method="POST" class="mb-3">
+        <input type="hidden" name="action" value="general">
+
+        <button type="submit" class="btn btn-outline-secondary btn-sm">
+            Ask a General Question
+        </button>
+    </form>
+
+    <hr>
+
+    <!-- Chat History -->
+    <div id="chatHistory" style="max-height: 500px; overflow-y: auto;">
+
+        {% if chat_history %}
+
+            {% for chat in chat_history %}
+
+                {% if chat.role == "user" %}
+
+                <div class="p-3 mb-3 rounded" style="background: #f1eee3;">
+                    <strong>You</strong>
+                    <p class="mb-0 mt-2">{{ chat.content }}</p>
+                </div>
+
+                {% else %}
+
+                <div class="p-3 mb-3 rounded" style="background: #e8eddf;">
+                    <strong>SkillBridge AI</strong>
+                    <div class="mt-2" style="white-space: pre-line;">
+                        {{ chat.content }}
+                    </div>
+                </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="text-center p-4">
+                <h5>How can I help you today?</h5>
+                <p class="muted">
+                    Ask about career options, skills, projects, interviews or anything else.
+                </p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <hr>
+
+<!-- Suggested Questions -->
+<div class="mb-3">
+
+    <p class="eyebrow">SUGGESTED QUESTIONS</p>
+
+    <div class="d-flex flex-wrap gap-2">
+
+        <button type="button" class="btn btn-outline-secondary btn-sm suggestion">
+            Help me choose a career
+        </button>
+
+        <button type="button" class="btn btn-outline-secondary btn-sm suggestion">
+            Create a 6-month learning roadmap
+        </button>
+
+        <button type="button" class="btn btn-outline-secondary btn-sm suggestion">
+            Suggest projects for my career
+        </button>
+
+        <button type="button" class="btn btn-outline-secondary btn-sm suggestion">
+            Prepare me for an interview
+        </button>
+
+    </div>
+
+</div>
+
+
+    <!-- Message Input -->
+    <form method="POST" id="chatForm">
+
+        <div class="mb-3">
+            <label class="form-label">Your message</label>
+
+            <textarea
+                name="message"
+                id="messageInput"
+                class="form-control"
+                rows="3"
+                placeholder="Type your question here..."
+                required
+            ></textarea>
+        </div>
+
+        <button type="submit" id="sendButton" class="btn btn-olive">
+            Send Message
+        </button>
+
+        <p id="loadingMessage" class="muted mt-3" style="display: none;">
+            <span class="spinner-border spinner-border-sm me-2"
+                  role="status"></span>
+            SkillBridge AI is thinking...
+        </p>
+
+    </form>
+
+</div>
+
+<div class="mt-4">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-olive">
+        Back to Dashboard
+    </a>
+</div>
+
+<!-- JavaScript -->
+<script>
+
+    // Loading animation
+    const chatForm = document.getElementById("chatForm");
+    const sendButton = document.getElementById("sendButton");
+    const loadingMessage = document.getElementById("loadingMessage");
+    const messageInput = document.getElementById("messageInput");
+
+    chatForm.addEventListener("submit", function () {
+
+        if (chatForm.checkValidity()) {
+
+            sendButton.disabled = true;
+            sendButton.innerText = "Generating...";
+
+            loadingMessage.style.display = "block";
+        }
+
+    });
+
+    // Enter to send, Shift + Enter for a new line
+    messageInput.addEventListener("keydown", function (event) {
+
+        if (event.key === "Enter" && !event.shiftKey) {
+
+            event.preventDefault();
+
+            if (chatForm.checkValidity()) {
+                chatForm.requestSubmit();
+            }
+
+        }
+
+    });
+
+    // Automatically scroll to latest message
+    const chatHistory = document.getElementById("chatHistory");
+
+    if (chatHistory) {
+        chatHistory.scrollTop = chatHistory.scrollHeight;
+    }
+
+// Suggested question buttons
+document.querySelectorAll(".suggestion").forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        messageInput.value = this.innerText;
+        messageInput.focus();
+
+    });
+
+});
+
+
+</script>
+
+{% endblock %}

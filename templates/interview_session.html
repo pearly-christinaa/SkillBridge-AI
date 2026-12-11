@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}Interview Session | SkillBridge AI{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <p class="eyebrow">INTERVIEW PRACTICE</p>
+    <h1>{{ role }} Interview</h1>
+    <p class="muted">
+        Answer each question and evaluate your knowledge.
+    </p>
+</div>
+
+<div class="dashboard-card mt-4">
+
+    <div class="d-flex justify-content-between mb-3">
+        <h5>Interview Questions</h5>
+        <span class="badge bg-success">
+            {{ questions|length }} Questions
+        </span>
+    </div>
+
+    {% for item in questions %}
+
+    <div class="border-bottom py-4">
+
+        <p class="eyebrow">QUESTION {{ loop.index }}</p>
+
+        <h5>{{ item.question }}</h5>
+
+        <form method="POST"
+              action="{{ url_for('evaluate_answer') }}">
+
+            <input type="hidden" name="role" value="{{ role }}">
+            <input type="hidden" name="question_index" value="{{ loop.index0 }}">
+
+            <div class="mb-3">
+                <textarea
+                    class="form-control"
+                    name="answer"
+                    rows="4"
+                    placeholder="Write your answer here..."
+                    required
+                ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-olive">
+                Evaluate My Answer →
+            </button>
+
+        </form>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

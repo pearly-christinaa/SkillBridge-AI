@@ -1,0 +1,73 @@
+
+{% extends "base.html" %}
+
+{% block title %}Career Analytics | SkillBridge AI{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <p class="eyebrow">YOUR CAREER INSIGHTS</p>
+    <h1>Career Analytics.</h1>
+    <p class="muted">Understand your skills and track your learning journey.</p>
+</div>
+
+<div class="dashboard-card mt-4">
+    <h3>Statistical Insights</h3>
+
+    <div class="row mt-3">
+        <div class="col-md-6">
+            <p class="muted">Average Skill Completion</p>
+            <h2>{{ average }}%</h2>
+        </div>
+
+        <div class="col-md-6">
+            <p class="muted">Completion Standard Deviation</p>
+            <h2>{{ standard_deviation }}%</h2>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-3">
+
+    <div class="col-md-4">
+        <div class="dashboard-card">
+            <p class="muted">Total Skills</p>
+            <h2>{{ total_skills }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="dashboard-card">
+            <p class="muted">Completed Skills</p>
+            <h2>{{ completed_skills }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="dashboard-card">
+            <p class="muted">Learning Progress</p>
+            <h2>{{ progress_percentage }}%</h2>
+        </div>
+    </div>
+
+</div>
+
+<div class="dashboard-card mt-4">
+    <h3>Skill Analysis</h3>
+    <img src="{{ skill_chart }}" class="img-fluid mt-3"
+         alt="Matched and remaining skills chart">
+</div>
+
+<div class="dashboard-card mt-4">
+    <h3>Learning Progress Distribution</h3>
+    <img src="{{ progress_chart }}" class="img-fluid mt-3"
+         alt="Learning progress chart">
+</div>
+
+<div class="mt-4">
+    <a href="{{ url_for('progress') }}" class="btn btn-olive">
+        View Learning Progress →
+    </a>
+</div>
+
+{% endblock %}

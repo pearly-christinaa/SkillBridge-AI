@@ -1,0 +1,45 @@
+
+{% extends "base.html" %}
+
+{% block title %}Interview Preparation | SkillBridge AI{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <p class="eyebrow">CAREER PRACTICE STUDIO</p>
+    <h1>Prepare. Practice. Improve.</h1>
+    <p class="muted">
+        Practice job-specific interview questions and improve your answers.
+    </p>
+</div>
+
+<div class="dashboard-card mt-4">
+
+    <h3>Start Your Interview Practice</h3>
+
+    <form method="POST" action="{{ url_for('interview') }}">
+
+        <div class="mb-4">
+            <label for="role">Select Your Job Role</label>
+
+            <select class="form-control" id="role" name="role" required>
+                <option value="">Choose a career role</option>
+
+                {% for role in roles %}
+                <option value="{{ role.title }}">
+                    {{ role.title }}
+                </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-olive w-100">
+            Start Interview Practice →
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

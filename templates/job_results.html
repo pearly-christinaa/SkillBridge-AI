@@ -1,0 +1,105 @@
+
+{% extends "base.html" %}
+
+{% block title %}Job Analysis Results | SkillBridge AI{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <p class="eyebrow">JOB MATCH REPORT</p>
+    <h1>Your job analysis results.</h1>
+    <p class="muted">
+        Analysis for: <strong>{{ job_title }}</strong>
+    </p>
+</div>
+
+<div class="row mt-4">
+
+    <div class="col-md-6 mb-3">
+        <div class="dashboard-card text-center">
+            <p class="muted">Skill Match Score</p>
+            <h1>{{ skill_match_score }}%</h1>
+            <p class="muted">Based on identified skills</p>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="dashboard-card text-center">
+            <p class="muted">Resume Similarity</p>
+            <h1>{{ similarity_score }}%</h1>
+            <p class="muted">Based on TF-IDF and cosine similarity</p>
+        </div>
+    </div>
+
+</div>
+
+<div class="dashboard-card mt-3">
+
+    <h3>Matching Skills</h3>
+
+    {% if matched_skills %}
+        {% for skill in matched_skills %}
+            <span class="badge bg-success me-2 mb-2 p-2">
+                {{ skill }}
+            </span>
+        {% endfor %}
+    {% else %}
+        <p class="muted">No matching skills identified.</p>
+    {% endif %}
+
+</div>
+
+<div class="dashboard-card mt-3">
+
+    <h3>Skills to Improve</h3>
+
+    {% if missing_skills %}
+        {% for skill in missing_skills %}
+            <span class="badge bg-warning text-dark me-2 mb-2 p-2">
+                {{ skill }}
+            </span>
+        {% endfor %}
+    {% else %}
+        <p class="muted">No missing skills identified!</p>
+    {% endif %}
+
+</div>
+
+<div class="dashboard-card mt-3">
+
+    <h3>Your Recommended Learning Roadmap</h3>
+
+    {% if roadmap %}
+        {% for item in roadmap %}
+            <div class="border-bottom py-3">
+                <h5>{{ item.skill }}</h5>
+                <p class="muted mb-1">
+                    Level: {{ item.level }}
+                </p>
+                <p class="muted mb-1">
+                    Duration: {{ item.duration }}
+                </p>
+                <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
+                    Explore Learning Resource →
+                </a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="muted">
+            Great! No additional skills were identified for this job description.
+        </p>
+    {% endif %}
+
+</div>
+
+<div class="mt-4 d-flex flex-wrap gap-2">
+    <a href="{{ url_for('job_analyzer') }}" class="btn btn-olive">
+        Analyze Another Job
+    </a>
+
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+        Back to Dashboard
+    </a>
+</div>
+
+{% endblock %}

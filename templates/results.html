@@ -1,0 +1,195 @@
+
+{% extends "base.html" %}
+
+{% block title %}Analysis Results | SkillBridge AI{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <p class="eyebrow">YOUR PERSONALIZED ANALYSIS</p>
+    <h1>Your career insights, {{ name }}.</h1>
+    <p class="muted">
+        Here is how your resume aligns with your selected career path.
+    </p>
+</div>
+
+<!-- SELECTED ROLE -->
+<div class="dashboard-card mt-4">
+    <p class="eyebrow">SELECTED CAREER ROLE</p>
+    <h2>{{ selected_role.title }}</h2>
+    <p class="muted">{{ selected_role.category }}</p>
+
+    <div class="row g-4 mt-3">
+
+        <div class="col-md-6">
+            <div class="result-score">
+                <p>Skill Match Score</p>
+                <h2>{{ skill_score }}%</h2>
+                <div class="progress">
+                    <div class="progress-bar"
+                         style="width: {{ skill_score }}%">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="result-score">
+                <p>Resume Similarity Score</p>
+                <h2>{{ similarity_score }}%</h2>
+                <div class="progress">
+                    <div class="progress-bar"
+                         style="width: {{ similarity_score }}%">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- SKILLS -->
+<div class="row g-4 mt-2">
+
+    <div class="col-md-4">
+        <div class="dashboard-card h-100">
+            <p class="eyebrow">SKILLS IDENTIFIED</p>
+            <h3>{{ user_skills|length }}</h3>
+
+            {% if user_skills %}
+                {% for skill in user_skills %}
+                    <span class="skill-tag">{{ skill }}</span>
+                {% endfor %}
+            {% else %}
+                <p class="muted">No predefined skills identified.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="dashboard-card h-100">
+            <p class="eyebrow">MATCHED SKILLS</p>
+            <h3>{{ matched_skills|length }}</h3>
+
+            {% if matched_skills %}
+                {% for skill in matched_skills %}
+                    <span class="skill-tag matched">{{ skill }}</span>
+                {% endfor %}
+            {% else %}
+                <p class="muted">No matching skills found yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="dashboard-card h-100">
+            <p class="eyebrow">SKILLS TO DEVELOP</p>
+            <h3>{{ missing_skills|length }}</h3>
+
+            {% if missing_skills %}
+                {% for skill in missing_skills %}
+                    <span class="skill-tag missing">{{ skill }}</span>
+                {% endfor %}
+            {% else %}
+                <p class="muted">You've matched all listed skills!</p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+
+<!-- ROLE RECOMMENDATIONS -->
+<div class="dashboard-card mt-4">
+    <p class="eyebrow">EXPLORE YOUR CAREER OPTIONS</p>
+    <h3>Recommended career roles</h3>
+    <p class="muted">
+        Based on TF-IDF similarity between your resume and our role descriptions.
+    </p>
+
+    {% for role in role_results %}
+    <div class="role-result">
+        <div>
+            <strong>{{ role.title }}</strong>
+            <p class="muted mb-0">{{ role.category }}</p>
+        </div>
+
+        <div class="text-end">
+            <strong>{{ role.score }}%</strong>
+            <div class="progress role-progress">
+                <div class="progress-bar"
+                     style="width: {{ role.score }}%">
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- PERSONALIZED CAREER ROADMAP -->
+<div class="dashboard-card mt-4">
+
+    <p class="eyebrow">YOUR PERSONALIZED LEARNING PLAN</p>
+    <h3>Build your missing skills.</h3>
+
+    <p class="muted">
+        Recommended learning topics and free resources
+        based on your selected career role.
+    </p>
+
+    {% if career_roadmap %}
+
+        {% for item in career_roadmap %}
+
+        <div class="roadmap-item">
+
+            <div class="roadmap-header">
+                <div>
+                    <h5>{{ loop.index }}. {{ item.skill }}</h5>
+                    <span class="roadmap-level">{{ item.level }}</span>
+                </div>
+
+                <span class="roadmap-duration">
+                    {{ item.duration }}
+                </span>
+            </div>
+
+            <p class="muted mb-2">Topics to learn:</p>
+
+            <ul class="roadmap-topics">
+                {% for topic in item.topics %}
+                    <li>{{ topic }}</li>
+                {% endfor %}
+            </ul>
+
+            <a href="{{ item.resource }}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="roadmap-link">
+                Explore Free Learning Resource →
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p class="muted">
+            Congratulations! No missing skills were identified
+            for this selected role.
+        </p>
+
+    {% endif %}
+
+</div>
+
+<div class="text-center mt-4">
+    <a href="{{ url_for('analyze') }}" class="btn btn-olive">
+        Analyze Another Resume →
+    </a>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary ms-2">
+        Dashboard
+    </a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,387 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+    --cream: #F7F5EE;
+    --olive: #687653;
+    --dark-olive: #46543A;
+    --sage: #E5EBDD;
+    --beige: #EEE7D9;
+    --text: #343B2D;
+    --muted: #858A7C;
+    --white: #FFFFFF;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.navbar {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 17px 0;
+    border-bottom: 1px solid #EAE8DF;
+}
+
+.navbar-brand {
+    color: var(--dark-olive);
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.navbar-brand span {
+    color: var(--olive);
+}
+
+.nav-link-custom {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-olive {
+    background: var(--olive);
+    color: white;
+    border: none;
+    padding: 11px 23px;
+    border-radius: 9px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-olive:hover {
+    background: var(--dark-olive);
+    color: white;
+}
+
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+}
+
+.auth-card {
+    background: var(--white);
+    width: 100%;
+    max-width: 450px;
+    padding: 42px;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(55, 65, 40, 0.07);
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--sage);
+    color: var(--dark-olive);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    color: var(--olive);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.auth-card h2,
+.welcome-section h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--dark-olive);
+}
+
+.muted {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.auth-card label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.form-control {
+    padding: 12px 14px;
+    border: 1px solid #E5E5DC;
+    border-radius: 9px;
+    background: #FCFCF9;
+}
+
+.form-control:focus {
+    border-color: var(--olive);
+    box-shadow: 0 0 0 3px rgba(104, 118, 83, 0.12);
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.auth-footer a {
+    color: var(--olive);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.welcome-section {
+    padding: 20px 0;
+}
+
+.welcome-section h1 {
+    font-size: 38px;
+}
+
+.dashboard-card {
+    height: 100%;
+    background: var(--white);
+    padding: 27px;
+    border: 1px solid #EAE9E0;
+    border-radius: 17px;
+    box-shadow: 0 8px 25px rgba(55, 65, 40, 0.035);
+}
+
+.dashboard-card > p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.dashboard-card h2 {
+    color: var(--dark-olive);
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.dashboard-card span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.card-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--sage);
+    color: var(--dark-olive);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.large-card {
+    min-height: 230px;
+}
+
+.large-card h3,
+.large-card h4 {
+    color: var(--dark-olive);
+    font-family: 'Playfair Display', serif;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media (max-width: 576px) {
+    .auth-card {
+        padding: 28px 22px;
+    }
+
+    .welcome-section h1 {
+        font-size: 29px;
+    }
+}
+
+/* RESUME ANALYSIS RESULTS */
+
+.result-score {
+    background: var(--cream);
+    padding: 22px;
+    border-radius: 13px;
+    height: 100%;
+}
+
+.result-score p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.result-score h2 {
+    font-size: 35px;
+    color: var(--dark-olive);
+    margin: 12px 0;
+}
+
+.progress {
+    height: 9px;
+    background: #E4E7DC;
+    border-radius: 20px;
+}
+
+.progress-bar {
+    background: var(--olive);
+    border-radius: 20px;
+}
+
+.skill-tag {
+    display: inline-block;
+    background: var(--beige);
+    color: var(--text);
+    padding: 7px 12px;
+    margin: 5px 3px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.skill-tag.matched {
+    background: #E1EBDD;
+    color: #405A3D;
+}
+
+.skill-tag.missing {
+    background: #F5E9D9;
+    color: #8A6840;
+}
+
+.role-result {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid #ECECE4;
+}
+
+.role-result:last-child {
+    border-bottom: none;
+}
+
+.role-result > div:last-child {
+    min-width: 110px;
+}
+
+.role-progress {
+    margin-top: 8px;
+}
+
+/* PERSONALIZED CAREER ROADMAP */
+
+.roadmap-item {
+    padding: 22px 0;
+    border-bottom: 1px solid #ECECE4;
+}
+
+.roadmap-item:last-child {
+    border-bottom: none;
+}
+
+.roadmap-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.roadmap-header h5 {
+    color: var(--dark-olive);
+    font-weight: 700;
+}
+
+.roadmap-level {
+    color: var(--olive);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.roadmap-duration {
+    background: var(--sage);
+    color: var(--dark-olive);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.roadmap-topics {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.roadmap-link {
+    color: var(--olive);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.roadmap-link:hover {
+    color: var(--dark-olive);
+    text-decoration: underline;
+}
+
+/* CAREER EXPLORER */
+
+.career-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.career-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(55, 65, 40, 0.09);
+}
+
+.career-category {
+    display: inline-block;
+    background: var(--sage);
+    color: var(--dark-olive);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.career-card h4 {
+    color: var(--dark-olive);
+    font-weight: 700;
+}
+
+.career-skills-heading {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+}

@@ -1,0 +1,58 @@
+
+{% extends "base.html" %}
+
+{% block title %}Career Explorer | SkillBridge AI{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <p class="eyebrow">EXPLORE YOUR POSSIBILITIES</p>
+    <h1>Find your career direction.</h1>
+    <p class="muted">
+        Explore different career paths, understand required skills
+        and discover opportunities that match your interests.
+    </p>
+</div>
+
+<div class="row g-4 mt-3">
+
+    {% for role in roles %}
+
+    <div class="col-lg-6">
+
+        <div class="dashboard-card career-card">
+
+            <span class="career-category">
+                {{ role.category }}
+            </span>
+
+            <h4>{{ role.title }}</h4>
+
+            <p class="muted">
+                {{ role.description }}
+            </p>
+
+            <h6 class="career-skills-heading">
+                Required Skills
+            </h6>
+
+            <div class="mb-3">
+                {% for skill in role.skills %}
+                    <span class="skill-tag">{{ skill }}</span>
+                {% endfor %}
+            </div>
+
+            <a href="{{ url_for('analyze') }}"
+               class="btn btn-olive">
+                Analyze My Resume →
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

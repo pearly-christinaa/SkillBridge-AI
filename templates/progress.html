@@ -1,0 +1,101 @@
+
+{% extends "base.html" %}
+
+{% block title %}Learning Progress | SkillBridge AI{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <p class="eyebrow">YOUR LEARNING JOURNEY</p>
+    <h1>Track your progress.</h1>
+    <p class="muted">
+        Build your skills one step at a time.
+    </p>
+</div>
+
+<div class="dashboard-card mt-4">
+
+    <h3>Your Skill Development</h3>
+
+    <div class="row mt-4 mb-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="dashboard-card">
+                <p class="muted">Total Skills</p>
+                <h2>{{ total_skills }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="dashboard-card">
+                <p class="muted">Completed</p>
+                <h2>{{ completed_skills }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="dashboard-card">
+                <p class="muted">Overall Progress</p>
+                <h2>{{ progress_percentage }}%</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="progress mb-4" style="height: 12px;">
+        <div
+            class="progress-bar"
+            role="progressbar"
+            style="width: {{ progress_percentage }}%; background-color: #718355;"
+            aria-valuenow="{{ progress_percentage }}"
+            aria-valuemin="0"
+            aria-valuemax="100">
+        </div>
+    </div>
+
+    <p class="muted">
+        Mark a skill as completed when you finish learning it.
+    </p>
+
+    {% if skills %}
+
+        {% for skill in skills %}
+        <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+
+            <div>
+                <strong>{{ skill.skill_name }}</strong>
+                <p class="muted mb-0">
+                    {% if skill.completed %}
+                        Completed
+                    {% else %}
+                        In Progress
+                    {% endif %}
+                </p>
+            </div>
+
+            <form method="POST"
+                  action="{{ url_for('toggle_progress', progress_id=skill.id) }}">
+
+                <button type="submit"
+                        class="btn {% if skill.completed %}btn-outline-success{% else %}btn-olive{% endif %}">
+                    {% if skill.completed %}
+                        Completed ✓
+                    {% else %}
+                        Mark Complete
+                    {% endif %}
+                </button>
+
+            </form>
+
+        </div>
+        {% endfor %}
+
+    {% else %}
+
+        <p>No learning skills added yet.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

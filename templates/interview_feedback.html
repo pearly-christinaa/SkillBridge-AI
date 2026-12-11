@@ -1,0 +1,83 @@
+
+{% extends "base.html" %}
+
+{% block title %}Interview Feedback | SkillBridge AI{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <p class="eyebrow">YOUR PERFORMANCE REPORT</p>
+    <h1>Interview feedback.</h1>
+    <p class="muted">{{ role }} — Practice Results</p>
+</div>
+
+<div class="dashboard-card mt-4 text-center">
+
+    <p class="muted">Answer Keyword Coverage</p>
+
+    <h1>{{ score }}%</h1>
+
+    <div class="progress mt-3 mb-3" style="height: 14px;">
+        <div
+            class="progress-bar"
+            role="progressbar"
+            style="width: {{ score }}%; background-color: #718355;"
+            aria-valuenow="{{ score }}"
+            aria-valuemin="0"
+            aria-valuemax="100">
+        </div>
+    </div>
+
+    <h4>{{ feedback }}</h4>
+
+</div>
+
+<div class="dashboard-card mt-4">
+
+    <h3>Interview Question</h3>
+    <p>{{ question }}</p>
+
+    <h3 class="mt-4">Your Answer</h3>
+    <p>{{ answer }}</p>
+
+</div>
+
+<div class="dashboard-card mt-4">
+
+    <h3>Concepts Identified</h3>
+
+    {% if matched_keywords %}
+        {% for keyword in matched_keywords %}
+            <span class="badge bg-success me-2 mb-2 p-2">
+                {{ keyword }}
+            </span>
+        {% endfor %}
+    {% else %}
+        <p class="muted">No expected keywords identified.</p>
+    {% endif %}
+
+</div>
+
+<div class="dashboard-card mt-4">
+
+    <h3>Concepts to Improve</h3>
+
+    {% if missing_keywords %}
+        {% for keyword in missing_keywords %}
+            <span class="badge bg-warning text-dark me-2 mb-2 p-2">
+                {{ keyword }}
+            </span>
+        {% endfor %}
+    {% else %}
+        <p class="muted">You covered all expected keywords!</p>
+    {% endif %}
+
+</div>
+
+<div class="mt-4">
+    <a href="{{ url_for('interview') }}" class="btn btn-olive">
+        Practise Another Interview →
+    </a>
+</div>
+
+{% endblock %}

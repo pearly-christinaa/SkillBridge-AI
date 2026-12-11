@@ -1,0 +1,68 @@
+
+{% extends "base.html" %}
+
+{% block title %}Career Resources | SkillBridge AI{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <p class="eyebrow">EXPLORE AND LEARN</p>
+    <h1>Career Resources.</h1>
+    <p class="muted">
+        Explore useful articles for your career growth.
+    </p>
+</div>
+
+<div class="dashboard-card mt-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <h3>Latest Career Articles</h3>
+        <span class="badge bg-success">Live Resources</span>
+    </div>
+
+    {% if articles %}
+    <div class="row g-3 mt-2">
+
+        {% for article in articles %}
+        <div class="col-md-6">
+            <div class="dashboard-card h-100">
+
+                <p class="eyebrow">
+                    CAREER RESOURCE {{ loop.index }}
+                </p>
+
+                <h5 class="mt-2">
+                    {{ article.title }}
+                </h5>
+
+                <p class="muted small">
+                    Career guidance and professional development
+                </p>
+
+                <a href="{{ article.url }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-olive mt-2">
+                    Read Article →
+                </a>
+
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+    <p class="muted mt-3">
+        No resources available at the moment.
+        Please try again later.
+    </p>
+    {% endif %}
+</div>
+
+<div class="mt-4">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-olive">
+        Back to Dashboard
+    </a>
+</div>
+
+{% endblock %}
