@@ -94,3 +94,11 @@ class LearningProgress(db.Model):
 
     completed = db.Column(
         db.Boolean,
+        default=False,
+        nullable=False
+    )
+
+
+# Create the required tables in the selected database on startup.
+with app.app_context():
+    db.create_all()
