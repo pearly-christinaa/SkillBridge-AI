@@ -35,10 +35,14 @@ app.config["SECRET_KEY"] = os.environ.get(
 database_url = os.environ.get("DATABASE_URL", "").strip()
 
 if database_url:
-    # Support the older PostgreSQL URL format if supplied by the provider.
+    # Use the installed psycopg2-binary driver with PostgreSQL.
     if database_url.startswith("postgres://"):
         database_url = database_url.replace(
-            "postgres://", "postgresql://", 1
+            "postgres://", "postgresql+psycopg2://", 1
+        )
+    elif database_url.startswith("postgresql://"):
+        database_url = database_url.replace(
+            "postgresql://", "postgresql+psycopg2://", 1
         )
 
     app.config["SQLALCHEMY_DATABASE_URI"] = database_url
@@ -89,16 +93,3 @@ class LearningProgress(db.Model):
         db.ForeignKey("user.id"),
         nullable=False
     )
-
-    skill_name = db.Column(db.String(100), nullable=False)
-
-    completed = db.Column(
-        db.Boolean,
-        default=False,
-        nullable=False
-    )
-
-
-# Create the required tables in the selected database on startup.
-with app.app_context():
-    db.create_all()
